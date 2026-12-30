@@ -1,0 +1,73 @@
+# Artes dos personagens
+
+Arte criada com a ferramenta integrada **image_gen**, usando a imagem de Goku enviada pelo Pedro como referência visual. Não foi usada a alternativa CLI/API.
+
+## Arquivos usados no jogo
+
+- `assets/characters-0.png` a `assets/characters-6.png`: os 112 personagens e transformações, em sete folhas de 16 figuras.
+- `assets/goku-poses.png`: oito poses de Goku (guarda, soco, chute, emissão de energia, defesa, carga de ki, deslocamento aéreo e reação a golpe).
+- `assets/pan-child.png`: Pan criança pequena, com proporções infantis, substituindo a figura de Pan da folha geral.
+- `assets/trunks-sword.png`: Trunks do Futuro normal, Super Saiyajin, Super Saiyajin 2 e Rage, cada um com espada na mão; substitui os desenhos gerais dessas formas.
+- `assets/anime-effects.png`: oito efeitos desenhados de energia, feixes, disco, espiral, corte e impacto, com transparência real. Os recortes são medidos com `-Grid` para preservar raios e fragmentos separados.
+- `assets/melee-0.png` a `assets/melee-6.png`: sete folhas com 32 poses cada, em oito colunas por quatro linhas. Cada personagem tem um soco de braço estendido e um chute de perna levantada.
+- `sprite-manifest.js`: nomes e retângulos dos desenhos, incorporados em JavaScript para funcionar também ao abrir `index.html` diretamente.
+
+As áreas dos desenhos são medidas pela transparência com `measure-sprites.ps1`. Os arquivos PNG originais são preservados, sem apagar o fundo por cor. Para reconstruir as coordenadas a partir dos JSONs: `node build-sprite-manifest.cjs`.
+
+## Conjunto de prompts
+
+Referência comum: imagem enviada pelo usuário, Goku adulto com cabelo preto, quimono laranja, camiseta azul, faixa azul e botas azuis; traço detalhado de anime Dragon Ball, sombras chapadas, músculos definidos e tecido com dobras. A imagem serve de referência de estilo, sem copiar o fundo quadriculado.
+
+### Folhas de personagens
+
+Prompt base: “Production 2D fighting game character atlas. Reference image is STYLE reference: faithfully match this detailed Dragon Ball anime linework, muscular anatomical forms, expressive angular eyes, hard cel shading, detailed cloth folds and accurate costumes. NOT stick figures, NOT chibi, NOT 3D. Create exactly 16 isolated FULL BODY Dragon Ball characters in a strict evenly spaced 4 COLUMN x 4 ROW grid. Actual transparent alpha, NO checkered backdrop, no background, no aura, no text, no lettering, no grid lines, no shadows. Each cell must have clean transparent margins and contain the entire character, with NO overlapping adjacent cells. All face right in three-quarter fighting stance, with heads, arms, fists and feet visible. Children visibly younger/smaller, big adult characters muscular. Same consistent illustration quality as reference. Preserve the actual canonical appearance of each named character or transformation, especially hair shape/color, skin color and distinctive clothing. Full body from all hair tips to bottom of boots. Aim 2048x2048 or larger square.”
+
+Cada prompt especifica em seguida os 16 nomes, na ordem da lista `roster` de `game.js`, divididos em quatro linhas de quatro personagens. Sete grupos consecutivos cobrem a lista toda. Inclui equivalências: Instinto Superior = Ultra Instinct, Potencial Liberado = Ultimate Gohan, Grande Sacerdote = Grand Priest, Bills = Beerus, Zen-Oh = Zeno.
+
+### Goku
+
+“Create a production game sprite sheet, not a mockup. The input image is a STYLE AND CHARACTER REFERENCE, not an edit target. Match its detailed hand-drawn Dragon Ball Z anime Goku: muscular anatomically correct adult, black signature spiky hair, orange folded gi, navy undershirt, blue sash/wristbands, blue boots with gold/red piping, angular expressive face, clean dark linework and hard cel shadows. Actual transparent alpha background, absolutely NO checkerboard pattern, no text, no labels, no borders, no ground shadows, no aura. Exactly EIGHT full body sprites in a rigorously aligned 4-column by 2-row grid of equal cells. Full-body characters entirely inside their own cell, generous transparent gutters, feet at exactly same baseline within each cell, same head/body proportions and same scale across all eight. All characters facing screen-right in three-quarter side view for a side scrolling fighting game. Row 1 left to right: (1) relaxed fighting stance, fists raised, (2) straight punch to right, (3) high side kick to right, (4) both palms thrust right to fire a Kamehameha but NO beam. Row 2 left to right: (5) defensive block with forearms crossed, (6) charging ki pose with fists beside hips, (7) horizontal airborne dash toward right, (8) recoil from being hit leaning backwards. Keep recognizable Goku identity in every sprite. Black hair stays behind the face; face must be visible. Detailed illustrative quality exactly like reference, NOT stickman, NOT chibi, NOT pixel art, NOT 3D. Large clean atlas, 2048 by 1536 if possible.”
+
+### Pan criança
+
+“A new transparent full-body 2D fighting game sprite of PAN from Dragon Ball Super as a VERY YOUNG CHILD, about 3–4 years old, absolutely NOT teenage Pan from GT. Use the supplied Goku image only as a style reference for authentic Dragon Ball anime linework, crisp cel shading and detailed illustration. Pan is a tiny preschool girl with a short black bob haircut, large childlike eyes, round cheeks, short limbs, small hands, wearing a red shirt, light cream trousers, small sneakers. Small age-appropriate child proportions, absolutely no adult curves or adult muscles. Three-quarter fighting stance facing screen right, fists raised, determined playful facial expression. Entire body visible with generous empty margin around hair and shoes, no cropping. Transparent alpha background, NO checkerboard, no text, no watermark, no scene, no ground shadow, no aura, no other characters. Clean detailed anime game art.”
+
+## Animação
+
+Goku normal usa as oito poses desenhadas. Os demais lutadores usam a guarda original e suas poses desenhadas de soco e chute. Uma transição curta liga a guarda, extensão e recuperação; não se trata de uma animação com dezenas de quadros por golpe. O desenho articulado anterior continua disponível quando um arquivo de arte ainda não carregou. A Pan usa sua arte própria e tamanho de criança (`0.55` do tamanho padrão), inclusive nas poses de ataque.
+
+O movimento usa aceleração e freio independentes da taxa de quadros, avanço rápido, decolagem e pouso graduais. Técnicas passam por preparação e liberação; investidas percorrem a distância antes do contato. Os efeitos novos são texturas de anime animadas pelo tempo do jogo. Os demais personagens não têm oito poses próprias para todas as ações, mas possuem poses específicas para os dois ataques físicos.
+
+### Socos e chutes
+
+Ferramenta: `image_gen` integrada. Cada folha original de 16 personagens foi usada como referência de identidade. Para a primeira folha, a arte de Pan criança também foi fornecida como referência. O fundo solicitado é transparente; os canais RGB podem conter cor em pixels quase transparentes, mas a renderização preserva o alfa do PNG.
+
+Prompt base: “Create a NEW PRODUCTION SPRITE ATLAS based on the sixteen Dragon Ball characters in reference Image 1. Preserve each character's exact identity, hairstyle, transformation color, age, outfit and detailed cel-shaded anime art. Reference 1 has four columns and four rows of sixteen distinct characters. Output must have EIGHT COLUMNS and FOUR ROWS of THIRTY-TWO full-body figures: each original character gets TWO ADJACENT ACTION POSES instead of one idle pose. Within every row, columns 1/2 are original character 1, columns 3/4 original character 2, columns 5/6 original character 3, columns 7/8 original character 4. First pose of each pair is a full STRAIGHT PUNCH to the RIGHT: front arm extended, clearly visible fist, back arm guarding, bent fighting legs, feet grounded. Second pose of every pair is a HIGH SIDE KICK to the RIGHT: one supporting leg on the floor, other leg clearly fully extended sideways at opponent chest height, hands guarding, face visible. These must be TRUE anatomically drawn punching/kicking poses, never idle stance, never mere body leaning, no detached extra limbs. All face screen-right in three-quarter side view. Each character and the entire extended arm or kicking leg wholly inside their own equal grid cell with generous transparent gutters. Same head/body scale and grounded foot baseline throughout each pair. Preserve child sizes and ages, no chibi redesign. Long hair stays BEHIND faces. No energy beams, no VFX, no weapons in hands while punching/kicking, sheathed swords on back are fine. No opponents. Transparent alpha, NO checkerboard background, no labels, no text, no borders, no scene, no aura. Large high quality atlas, ideally 3072x2048, sharp clean illustration.”
+
+Cada um dos sete prompts acrescenta os 16 nomes correspondentes à sua folha, na ordem da lista `roster`. A primeira folha acrescenta: “Pan (row 3, first pair) MUST be the tiny 3–4 year old preschool girl from reference Image 2, with short black bob, red shirt and cream trousers, NOT the older girl from Image 1.”
+
+Os recortes usam `measure-sprites.ps1 -Count 32 -Rows 4 -Grid -Anchors`; o ponto de apoio é calculado pelos pixels opacos próximos dos pés. Para manter a cor correta, Trunks Rage utiliza as poses douradas de Super Saiyajin 2, em vez da variação azul produzida na folha. Socos e chutes desarmados guardam a espada; os golpes de espada continuam usando a arte própria de Trunks com a lâmina.
+
+### Efeitos de anime
+
+Ferramenta: `image_gen` integrada, modo de imagem nova com referência de estilo e fundo transparente.
+
+Prompt: “Production 2D Dragon Ball anime fighting game VFX sprite atlas, style matching the clean ink linework and sharp cel shading of the supplied Goku reference. Effects only, absolutely NO characters or hands. Strict evenly spaced 4 COLUMN x 2 ROW grid, exactly EIGHT clearly separated isolated effects with generous transparent margins. All directional attacks travel LEFT TO RIGHT. Row 1: (1) compact cyan-blue glowing charge sphere with jagged electric corona; (2) horizontal cyan-blue Kamehameha beam, a brilliant white core, cyan inner cel shade, deep blue outer flame contour and brush-like energy edges, small origin on left and large flaming bulb on right; (3) horizontal golden-yellow Final Flash energy beam with white core and bold orange flame contour; (4) magenta-purple Death Ball sphere with dark-purple cel shaded edge and bright hot center. Row 2: (5) golden yellow Kienzan energy disc in oblique side view, thin sharp elliptical ring with white center and radiating serrations; (6) horizontal Makankosappo energy beam with white-violet core and visible golden corkscrew spiral around it; (7) a large crescent sword slash, bright white-blue inside, dark-cyan ink-like outer edge, tilted from upper left to lower right; (8) starburst punch impact with angular golden/orange spikes and central white flash, NOT a round ball. Transparent alpha background, NO checkerboard pattern, no text, no labels, no frame lines, no ground, no scene, no aura covering multiple cells. Each effect entirely contained in its own equal cell without overlap. Crisp hand-drawn anime VFX illustration, not 3D render, not soft blurry neon. Big clean atlas.”
+
+### Trunks com espada
+
+Prompt: “Production 2D anime fighting game sprite sheet. Use input Goku image ONLY as a style reference for detailed Dragon Ball anime linework, muscular adult anatomy, rich cloth folds, crisp cel shading. Exactly FOUR isolated FULL BODY sprites of FUTURE TRUNKS in a strict 2 by 2 evenly spaced grid. All face right in three-quarter fighting stance. Each sprite holds ONE drawn sword clearly visible in his FRONT HAND: straight bright steel blade, gold crossguard, brown handle. No second sword and no hilt on his back; an EMPTY scabbard on back is fine. Canonical outfit blue cropped Capsule jacket, red scarf, dark trousers, brown/gold boots. All sprites adult Future Trunks, never child Trunks. Top left: BASE FORM with lavender hair in a center-parted bob. Top right: SUPER SAIYAN with golden upstanding hair. Bottom left: SUPER SAIYAN 2 with more sharply upright golden hair. Bottom right: SUPER SAIYAN RAGE with GOLDEN spiky hair, NEVER blue hair. Entire body AND entire sword wholly within each cell, generous transparent gutters, no clipping, same consistent scale and proportions. Actually transparent alpha background, no checkerboard, no text, no labels, no frames, no shadows, no scene, no auras, no other characters. High quality anime game illustration exactly like reference, not chibi, not stickman, not 3D.”
+
+## Convidados e mapas
+
+Naruto, Luffy, Saitama e Sonic agora usam `guests.js`, com desenho articulado, iluminação por gradientes, detalhes de rosto e roupas próprias. Inclui guarda, soco, chute, defesa, carga e deslocamento. Os retratos usam o mesmo desenho. O estilo é ilustrado com volume e sombras; não são fotografias. A tentativa de gerar um atlas pela ferramenta integrada image_gen foi bloqueada pelo serviço e não produziu um arquivo; nenhuma imagem gerada foi integrada.
+
+`maps.js` fornece 13 ambientes com prévias: caverna, montanhas, deserto, Namek, torneio, cidade, floresta, gelo, vulcão, praia, templo, Lua e pôr do sol. O botão Mapa abre um diálogo que pausa a simulação. A escolha é salva no armazenamento local quando disponível. O cenário é renderizado em cache. O index da subpasta usa a base ../ para carregar os mesmos arquivos da raiz.
+
+Validação: `node verify-maps.cjs`, além das verificações existentes de arte, movimento, ataques físicos e técnicas.
+
+## Referências enviadas: Luffy, Sonic e Saitama
+
+`assets/reference-guests.png` contém nove poses novas criadas com a ferramenta integrada image_gen, usando as três imagens enviadas pelo usuário como referências de aparência. Colunas: Luffy, Sonic, Saitama; linhas: guarda, soco e chute. O fundo tem alfa transparente; os pixels de alfa zero podem ter cor RGB e essa cor não é mostrada no jogo. `assets/reference-guests.json` registra os recortes e apoios medidos com `measure-sprites.ps1 -Count 9 -Rows 3 -Grid -Anchors`. O prompt integral está em `assets/reference-guests-prompt.txt`.
+
+O atlas entra pelo manifesto, utiliza o renderizador de ilustrações tanto no combate quanto nos retratos e substitui os desenhos procedurais desses três convidados quando carrega. Naruto mantém o desenho anterior. A versão procedural permanece como fallback durante o carregamento. `verify-art.cjs` agora verifica as três identidades, suas poses, limites de recortes, ambos os sentidos e retorno à guarda.
