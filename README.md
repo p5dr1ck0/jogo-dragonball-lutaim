@@ -2,6 +2,20 @@
 
 Jogo de luta 2D para navegador, inspirado no universo de Dragon Ball. Escolha seu lutador, enfrente oponentes surpresa e conquiste vitórias para liberar novos personagens.
 
+## Imagens do jogo
+
+### Arena de combate
+
+Luta entre Mr. Satan e Broly, com barras de vida, ki e botões de ação.
+
+![Arena de combate com Mr. Satan e Broly](assets/print-combate.png)
+
+### Seleção de personagens
+
+Escolha seu lutador e veja quantas vitórias faltam para desbloquear os próximos personagens.
+
+![Seleção de personagens e requisitos de desbloqueio por vitórias](assets/print-personagens.png)
+
 ## Como jogar
 
 1. Abra o arquivo `index.html` no navegador ou use a extensão Live Server no VS Code.
@@ -70,3 +84,4 @@ https://p5dr1ck0.github.io/jogo-dragonball-lutaim/
 Protótipo de fã para diversão e aprendizado. Personagens, nomes e referências de Dragon Ball pertencem aos seus respectivos titulares. A ordem de força, os atributos e os efeitos das técnicas são adaptações para o jogo.
 
 Projeto de [p5dr1ck0](https://github.com/p5dr1ck0).
+
